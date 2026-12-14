@@ -23,7 +23,7 @@ jobs:
 
       - name: Validate Compose Configurations
         run: |
-          docker network create stack 2>/dev/null || true
+          docker network create stacknet 2>/dev/null || true
           docker compose config -q
           docker compose -f docker-compose.dev.yml config -q
 
@@ -212,7 +212,7 @@ jobs:
               curl -fsSL https://get.docker.com | sh
             fi
 
-            docker network create stack 2>/dev/null || true
+            docker network create stacknet 2>/dev/null || true
 
             echo \"$GH_TOKEN\" | docker login ghcr.io -u \"$GH_ACTOR\" --password-stdin
             docker compose pull
